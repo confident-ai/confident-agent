@@ -28,6 +28,14 @@
     "dotenv": "^17.4.2",
     "ws": "^8.21.1"
   },
+  "peerDependencies": {
+    "confident-trace": "*"
+  },
+  "peerDependenciesMeta": {
+    "confident-trace": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "^26.1.2",
     "@types/ws": "^8.18.1",

@@ -8,6 +8,7 @@ import {
   serializeResponse,
 } from "../schemas.js";
 import type { HandlerFn } from "./decorator.js";
+import { linkTraces } from "./tracing.js";
 
 class TimeoutError extends Error {}
 
@@ -23,7 +24,7 @@ export async function executeHandler(
     const handlerRequest = parseRequest(body);
 
     const result = await withTimeout(
-      Promise.resolve().then(() => fn(handlerRequest)),
+      linkTraces(handlerRequest, () => fn(handlerRequest)),
       request.timeout
     );
 
