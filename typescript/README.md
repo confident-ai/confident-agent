@@ -38,6 +38,8 @@ handler(async (request: Request) => {
 CONFIDENT_API_KEY=<your-api-key> confident-agent --handler ./my-handler.ts
 ```
 
+If your handler is traced with `confident-trace`, its traces are linked to the test case and turn they came from. Install both packages in the same project; there's nothing else to set up.
+
 ### Docker Container (CLI)
 
 ```bash
